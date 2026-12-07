@@ -1,0 +1,5 @@
+Hi {name},
+
+One last note from me. If there is someone else at {company} I should write to about summer 2027 internships, I'd be grateful for a pointer.
+
+Thanks again.

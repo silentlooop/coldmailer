@@ -1,0 +1,5 @@
+Hi {name},
+
+Just following up on my note below about a summer 2027 internship at {company}. I'd be glad to share more detail if that helps.
+
+Thanks for your time.

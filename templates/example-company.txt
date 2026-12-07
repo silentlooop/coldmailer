@@ -1,0 +1,12 @@
+SUBJECT: Summer 2027 internship at {company}
+
+Hi {name},
+
+I'm a student at IIT Bombay looking for a summer 2027 internship, and I'm writing because of the work {company} does on (replace this with something specific).
+
+(Replace this with two or three lines on the most relevant thing you have built.)
+
+My resume is attached. Would you be open to a short call in the next couple of weeks?
+
+Thanks,
+(Your name)
