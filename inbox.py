@@ -46,7 +46,7 @@ def classify(msg):
     precedence = str(msg.get("Precedence", "")).strip().lower()
     if re.match(r"(mailer-daemon|postmaster)(@|$)", sender) or BOUNCE_SUBJECT.match(subject):
         kind = "bounce"
-    elif (auto != "no" or "X-Autoreply" in msg or precedence in ("auto_reply", "bulk", "junk")
+    elif (auto != "no" or "X-Autoreply" in msg or precedence == "auto_reply"
           or AUTO_SUBJECT.search(subject)):
         kind = "auto"
     else:

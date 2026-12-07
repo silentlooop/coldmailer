@@ -66,6 +66,16 @@ class Replies(Case):
         self.tick(TUE)
         self.assertEqual(self.status(), "replied")
 
+    def test_threaded_reply_with_bulk_precedence_is_a_real_reply(self):
+        for value in ("bulk", "junk"):
+            with self.subTest(value):
+                self.load(self.sent_contact(mid=OURS))
+                self.imap.messages = {}
+                self.cfg.state_file.unlink(missing_ok=True)
+                self.reply(TUE, refs=OURS, headers={"Precedence": value})
+                self.tick(TUE)
+                self.assertEqual(self.status(), "replied")
+
     def test_own_messages_are_ignored(self):
         self.reply(TUE, self.cfg.from_email, refs=OURS)
         self.tick(TUE)
