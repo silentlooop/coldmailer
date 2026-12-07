@@ -1,10 +1,30 @@
+# Secrets and personal files
 .env
+.env.*
+!.env.example
 service_account*.json
+*.json
+*.pem
+*.key
+*.pdf
+
+# Your company emails stay private; only the examples are shared
+templates/*
+!templates/example-company.txt
+!templates/_followup_1.txt
+!templates/_followup_2.txt
+
+# Created when the bot runs
 state.json
 state.json.tmp
 state.lock
-*.pdf
+*.json.tmp
+*.lock
 *.log
+
+# Tools
 .venv/
 __pycache__/
 .DS_Store
+.claude/
+.github/modernize/

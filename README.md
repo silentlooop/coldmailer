@@ -35,6 +35,8 @@ Make one file per company. For "Acme Labs", run `cp templates/example-company.tx
 
 Also edit the two follow-ups, `templates/_followup_1.txt` and `templates/_followup_2.txt`. They have no SUBJECT line.
 
+Git ignores your company templates, `.env`, keys, resume and logs, so they stay private.
+
 ## 5. Test with your own Gmail
 Emails only go out Monday to Friday, 09:30–18:00 IST, so test then.
 
