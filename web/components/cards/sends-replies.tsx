@@ -38,7 +38,7 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
 
   return (
     <Card dark title="Sends & Replies" icon={BarChart3} action={toggle}
-      link={{ href: "/replies", label: "View replies" }} className="md:col-span-2">
+      link={{ href: "/contacts?status=replied", label: "View replies" }} className="md:col-span-2">
       {total("sent") === 0 ? (
         <Empty>No emails sent yet</Empty>
       ) : (

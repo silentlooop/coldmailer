@@ -5,7 +5,7 @@ import RecentReplies from "@/components/cards/recent-replies";
 import ReplyRate from "@/components/cards/reply-rate";
 import SendingActivity from "@/components/cards/sending-activity";
 import SendsReplies from "@/components/cards/sends-replies";
-import { config } from "@/lib/config";
+import { getConfig } from "@/lib/config";
 import { getContacts } from "@/lib/sheet";
 import { RANGES, activity, contactCounts, recentReplies, replyRate, sentInRange, series, type Range } from "@/lib/stats";
 import { format, nowIst } from "@/lib/time";
@@ -15,6 +15,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const range: Range = Object.hasOwn(RANGES, value) ? (value as Range) : "week";
   const rows = await getContacts();
   const now = nowIst();
+  const config = getConfig();
   const counts = contactCounts(rows);
 
   return (

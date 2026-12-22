@@ -3,7 +3,7 @@ import {
   DAY, addDays, addWorkingDays, format, isWorkingDay, parse,
   startOfDay, startOfMonth, startOfWeek,
 } from "./time";
-import { config } from "./config";
+import type { Config } from "./config";
 import type { Contact } from "./types";
 
 export const RANGES = { week: "This week", month: "This month", all: "All time" } as const;
@@ -111,15 +111,19 @@ export function recentReplies(rows: Contact[]) {
     .slice(0, 5);
 }
 
-export const newReplyCount = (rows: Contact[], now: Date) =>
-  rows.filter((r) => r.status === "replied" && (parse(r.replied_at) ?? 0) >= addDays(now, -NEW_REPLY_DAYS)).length;
+const isNewReply = (r: Contact, now: Date) =>
+  r.status === "replied" && (parse(r.replied_at) ?? 0) >= addDays(now, -NEW_REPLY_DAYS);
+
+export const newReplyCount = (rows: Contact[], now: Date) => rows.filter((r) => isNewReply(r, now)).length;
+
 
 /** Emails the bot can still send today: due follow-ups and queued contacts, capped by the limit. */
-export function leftToday(rows: Contact[], now: Date) {
+export function leftToday(rows: Contact[], config: Config, now: Date) {
   if (!isWorkingDay(now)) return 0;
   const today = startOfDay(now);
   const due = rows.filter((r) => {
-    const [last, days] = r.status === "sent" ? [r.sent_at, config.followup1Days]
+    const [last, days] =
+      r.status === "sent" ? [r.sent_at, config.followup1Days]
       : r.status === "followup_1" ? [r.followup_1_at, config.followup2Days]
       : ["", 0];
     const from = parse(last);
