@@ -28,3 +28,9 @@ __pycache__/
 .DS_Store
 .claude/
 .github/modernize/
+
+# Dashboard config files (the *.json rule above is for keys)
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!web/components.json
