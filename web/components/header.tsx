@@ -33,7 +33,7 @@ export default function Header({ user, newReplies }: Props) {
             className="h-11 w-full rounded-full bg-white pr-4 pl-11 text-sm placeholder:text-neutral-500"
           />
         </Form>
-        <Link href="/replies" aria-label={`${newReplies} new replies`} className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-white">
+        <Link href="/contacts?status=replied" aria-label={`${newReplies} new replies`} className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-white">
           <Bell className="size-[18px]" />
           {newReplies > 0 && (
             <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-lime text-[10px] font-semibold">

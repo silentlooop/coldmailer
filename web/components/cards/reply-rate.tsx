@@ -4,7 +4,7 @@ import type { replyRate } from "@/lib/stats";
 
 export default function ReplyRate({ rate }: { rate: ReturnType<typeof replyRate> }) {
   return (
-    <Card title="Reply Rate" icon={MessageCircle} link={{ href: "/replies", label: "View replies" }}>
+    <Card title="Reply Rate" icon={MessageCircle} link={{ href: "/contacts?status=replied", label: "View replies" }}>
       {rate.overall === null ? (
         <Empty>No emails sent yet</Empty>
       ) : (

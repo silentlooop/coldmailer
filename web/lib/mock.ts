@@ -1,13 +1,13 @@
 // Fake contacts for mock mode. Dates are relative to now so the charts stay filled.
 import { addDays, addWorkingDays, isWorkingDay, startOfDay, stamp } from "./time";
-import { config } from "./config";
+import { getConfig } from "./config";
 import type { Contact, Status } from "./types";
 
 const FIRST = ["Aarav", "Diya", "Kabir", "Meera", "Rohan", "Ananya", "Vikram", "Isha", "Arjun", "Nisha",
   "Dev", "Priya", "Sameer", "Tara", "Neil", "Sana", "Karan", "Leela", "Omar", "Ritu"];
 const LAST = ["Sharma", "Iyer", "Mehta", "Rao", "Kapoor", "Nair", "Bose", "Verma", "Menon", "Gill"];
 const COMPANIES = ["Acme Labs", "Northwind AI", "Kiteline", "Blueorbit", "Quanta Works", "Ferrostack",
-  "Lumen Data", "Paperplane", "Vectorfield", "Mosaic Robotics", "Tidewater", "Greenfork"];
+  "Lumen Data", "Paperplane", "Vectorfield", "Mosaic Robotics", "Tidewater", "Greenfork", "Example Company"];
 
 // [status, working days since the first email] for each emailed contact
 const EMAILED: [Status, number][] = [
@@ -20,13 +20,18 @@ const EMAILED: [Status, number][] = [
 ];
 
 export function mockContacts(now: Date): Contact[] {
+  const config = getConfig();
   // small seeded generator, so the same data shows on every reload
   let seed = 7;
   const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 
+  // the latest day with an open send window behind it (at least 11:00 if that is today)
+  let latest = startOfDay(now);
+  if (now.getTime() - latest.getTime() < 660 * 60_000) latest = addDays(latest, -1);
+  while (!isWorkingDay(latest)) latest = addDays(latest, -1);
+
   const workingDaysAgo = (days: number) => {
-    let d = startOfDay(now);
-    while (!isWorkingDay(d)) d = addDays(d, -1);
+    let d = latest;
     while (days > 0) {
       d = addDays(d, -1);
       if (isWorkingDay(d)) days -= 1;
@@ -62,7 +67,7 @@ export function mockContacts(now: Date): Contact[] {
     let last = sent;
     const followUp = (days: number) => {
       const due = addWorkingDays(startOfDay(last), days);
-      if (due > startOfDay(now)) return "";
+      if (due > latest) return "";
       last = at(due);
       return stamp(last);
     };

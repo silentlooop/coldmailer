@@ -2,18 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarClock, FileText, LayoutGrid, MailCheck, Reply, Send, Settings, Users } from "lucide-react";
+import { LayoutGrid, MailCheck, Send, Settings, Users } from "lucide-react";
 
-type Props = { queued: number; newReplies: number; leftToday: number };
+type Props = { queued: number; leftToday: number };
 
-export default function Sidebar({ queued, newReplies, leftToday }: Props) {
+export default function Sidebar({ queued, leftToday }: Props) {
   const path = usePathname();
   const items = [
     { href: "/", label: "Overview", icon: LayoutGrid },
     { href: "/contacts", label: "Contacts", icon: Users, badge: queued },
-    { href: "/templates", label: "Templates", icon: FileText },
-    { href: "/follow-ups", label: "Follow-ups", icon: CalendarClock },
-    { href: "/replies", label: "Replies", icon: Reply, badge: newReplies },
     { href: "/settings", label: "Settings", icon: Settings },
   ];
 
@@ -50,7 +47,7 @@ export default function Sidebar({ queued, newReplies, leftToday }: Props) {
         <MailCheck className="mb-3 size-8" />
         <p className="text-lg leading-tight font-bold">Today&apos;s queue: {leftToday} {leftToday === 1 ? "email" : "emails"} left</p>
         <p className="mt-1 text-xs">The bot sends these on weekdays, 09:30–18:00.</p>
-        <Link href="/contacts" className="mt-4 block rounded-full bg-ink py-2.5 text-center text-sm font-semibold text-white hover:bg-black">
+        <Link href="/contacts?status=queued" className="mt-4 block rounded-full bg-ink py-2.5 text-center text-sm font-semibold text-white hover:bg-black">
           View queue
         </Link>
       </div>

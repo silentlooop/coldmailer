@@ -65,6 +65,9 @@ rm ~/Library/LaunchAgents/com.coldmailer.plist
 
 Then just add contacts to the sheet. Leave `status` blank to send, or type `skip` to make the bot ignore a row.
 
+## Dashboard
+To see your contacts and replies in a browser, see [web/README.md](web/README.md).
+
 ## Commands
 - `python run.py status`: totals, emails sent today and the next possible send time
 - `python run.py preview 2`: show the next email for sheet row 2 without sending it
