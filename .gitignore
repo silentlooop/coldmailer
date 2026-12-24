@@ -34,3 +34,4 @@ __pycache__/
 !web/package-lock.json
 !web/tsconfig.json
 !web/components.json
+!web/vercel.json

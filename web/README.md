@@ -37,4 +37,9 @@ Test mode uses the sheet's `test` tab and working mode uses `outreach`. Switchin
 weekdays 09:30–18:00 IST, a few minutes between emails, and `DAILY_LIMIT` a day. Keep your Mac
 awake until it finishes.
 
-There is no login, so run it only on your own computer. Don't deploy it.
+There is no login, so only run it with your real sheet on your own computer.
+
+## Deploy a demo to Vercel
+In the Vercel project, set **Settings → Build and Deployment → Root Directory** to `web`, then
+redeploy. The deployed copy always shows sample data: it can't read your sheet, save settings or
+send email.

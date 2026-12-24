@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parseEnv } from "node:util";
 
-export const isMock = () => process.env.USE_MOCK_DATA !== "false";
+// Vercel has no bot to run, no .env to edit and no login here, so it never gets real data.
+export const isMock = () => !!process.env.VERCEL || process.env.USE_MOCK_DATA !== "false";
 
 /** The folder holding the bot (config.py, .env, templates/). */
 export const botDir = path.join(process.cwd(), "..");
