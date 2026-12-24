@@ -23,9 +23,9 @@ export default function ModeSwitch({ testRecipient, suggested, tab, nextTab }: P
   }
 
   return (
-    <div className={`flex flex-wrap items-center gap-3 rounded-3xl px-6 py-5 ${testing ? "bg-lime" : "bg-ink text-white"}`}>
+    <div className={`flex flex-wrap items-center gap-3 rounded-3xl px-6 py-5 ${testing ? "border bg-mist" : "bg-ink text-white"}`}>
       <p className="mr-auto">
-        <span className="block font-bold">{testing ? "Test mode" : "Working mode"}</span>
+        <span className="block font-serif text-2xl">{testing ? "Test mode" : "Working mode"}</span>
         <span className="text-sm">
           {testing ? `Every email goes to ${testRecipient}.` : "Emails go to your real contacts."} Sheet tab: {tab}
         </span>

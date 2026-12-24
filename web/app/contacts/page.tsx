@@ -24,7 +24,7 @@ export default async function Contacts({ searchParams }: { searchParams: Promise
         : "";
   return (
     <>
-      <PageTitle title="Contacts" subtitle={`${contacts.length} ${contacts.length === 1 ? "person" : "people"} in your sheet.`}>
+      <PageTitle title="Your" accent="contacts." subtitle={`${contacts.length} ${contacts.length === 1 ? "person" : "people"} in your sheet.`}>
         <AddContact />
       </PageTitle>
       <SendPanel initial={await sendStatus()} pending={pending} blocked={blocked} testRecipient={config.testRecipient} />

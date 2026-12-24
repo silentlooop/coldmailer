@@ -39,7 +39,7 @@ export default function SendPanel({ initial, pending, blocked, testRecipient }: 
   const emails = `${pending} ${pending === 1 ? "email" : "emails"}`;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-white px-5 py-4">
+    <div className="flex flex-wrap items-center gap-3 rounded-3xl border px-5 py-4">
       <p className="mr-auto text-sm" role="status">
         {current.running ? (
           <span className="font-semibold">{current.sent} sent. {current.message}</span>
@@ -60,7 +60,7 @@ export default function SendPanel({ initial, pending, blocked, testRecipient }: 
         </button>
       ) : (
         <Dialog open={confirming} onOpenChange={setConfirming}>
-          <DialogTrigger disabled={!!blocked} title={blocked} className="flex h-11 items-center gap-2 rounded-full bg-lime px-5 text-sm font-semibold disabled:bg-neutral-100 disabled:text-neutral-500">
+          <DialogTrigger disabled={!!blocked} title={blocked} className="flex h-11 items-center gap-2 rounded-full bg-sage px-5 text-sm font-semibold text-white disabled:bg-mist disabled:text-neutral-500">
             <Send className="size-4" /> Send pending
           </DialogTrigger>
           <DialogContent>

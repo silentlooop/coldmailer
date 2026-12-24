@@ -1,18 +1,16 @@
-import { Grid3x3 } from "lucide-react";
-import { Card, Empty, Stat } from "./card";
+import { Card, Empty } from "./card";
 import { HEAT_HOURS, type activity } from "@/lib/stats";
 
 // no sends, then light to dark
-const SHADES = ["bg-neutral-100", "bg-lavender/40", "bg-lavender/70", "bg-lavender", "bg-[#7c66dc]"];
+const SHADES = ["bg-mist", "bg-sage/25", "bg-sage/50", "bg-sage/75", "bg-sage"];
 
 const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:30`;
 
 export default function SendingActivity({ data }: { data: ReturnType<typeof activity> }) {
   const empty = data.columns.every((c) => c.counts.every((n) => n === 0));
   return (
-    <Card title="Sending Activity" icon={Grid3x3}
-      className="md:col-span-2 xl:col-span-1">
-      <Stat value={data.thisWeek} unit="this week" change={data.change} />
+    <Card title="Sending activity" className="md:col-span-2"
+      action={<span className="text-xs text-neutral-500">{data.thisWeek} this week</span>}>
       {empty ? (
         <Empty>No emails sent in the last 14 days</Empty>
       ) : (

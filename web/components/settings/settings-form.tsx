@@ -17,7 +17,7 @@ export default function SettingsForm({ fields, values, disabled }: { fields: Fie
   }
 
   return (
-    <form onSubmit={submit} className="rounded-3xl bg-white p-6">
+    <form onSubmit={submit} className="rounded-3xl border p-6">
       <fieldset disabled={disabled || pending} className="grid gap-4 sm:grid-cols-2">
         {fields.map(({ key, label, min, max }) => (
           <label key={key} className="block text-sm font-medium">

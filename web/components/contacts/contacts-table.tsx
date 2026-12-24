@@ -6,7 +6,7 @@ import ContactDrawer from "./contact-drawer";
 import StatusChip, { STATUS_LABELS } from "@/components/status-chip";
 import type { Contact } from "@/lib/types";
 
-const select = "h-11 rounded-full bg-white px-4 text-sm";
+const select = "h-11 rounded-full border bg-white px-4 text-sm";
 
 // rows can share an email, so the company is part of the identity
 const idOf = (c: Contact) => `${c.email}|${c.company}`;
@@ -35,7 +35,7 @@ export default function ContactsTable({ contacts, initialStatus }: Props) {
         <div className="relative min-w-48 flex-1">
           <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-neutral-500" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Filter contacts"
-            placeholder="Name, email or company" className="h-11 w-full rounded-full bg-white pr-4 pl-11 text-sm" />
+            placeholder="Name, email or company" className="h-11 w-full rounded-full border pr-4 pl-11 text-sm" />
         </div>
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status" className={select}>
           <option value="all">All statuses</option>
@@ -49,7 +49,7 @@ export default function ContactsTable({ contacts, initialStatus }: Props) {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-3xl bg-white p-2">
+      <div className="overflow-x-auto rounded-3xl border p-2">
         {rows.length === 0 ? (
           <p className="py-12 text-center text-sm text-neutral-500">
             {contacts.length ? "No contacts match" : "No contacts yet"}
@@ -67,7 +67,7 @@ export default function ContactsTable({ contacts, initialStatus }: Props) {
             </thead>
             <tbody>
               {rows.map((c, i) => (
-                <tr key={`${idOf(c)}|${i}`} onClick={() => setOpenId(idOf(c))} className="cursor-pointer border-t hover:bg-neutral-50">
+                <tr key={`${idOf(c)}|${i}`} onClick={() => setOpenId(idOf(c))} className="cursor-pointer border-t hover:bg-mist">
                   <td className="p-3 font-semibold">
                     <button className="text-left">{c.name || "(no name)"}</button>
                   </td>

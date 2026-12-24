@@ -1,4 +1,3 @@
-import { Reply } from "lucide-react";
 import Avatar from "@/components/avatar";
 import { Card, Empty } from "./card";
 import type { recentReplies } from "@/lib/stats";
@@ -6,8 +5,7 @@ import { timeAgo } from "@/lib/time";
 
 export default function RecentReplies({ replies, now }: { replies: ReturnType<typeof recentReplies>; now: Date }) {
   return (
-    <Card title="Recent Replies" icon={Reply}
-      className="md:col-span-2 xl:col-span-3">
+    <Card title="Recent replies">
       {replies.length === 0 ? (
         <Empty>No replies yet</Empty>
       ) : (
@@ -20,7 +18,6 @@ export default function RecentReplies({ replies, now }: { replies: ReturnType<ty
                 <p className="truncate text-xs text-neutral-500">{contact.company}</p>
               </div>
               <span className="ml-auto text-xs whitespace-nowrap text-neutral-500">{timeAgo(at, now)}</span>
-              <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold">Replied</span>
             </li>
           ))}
         </ul>

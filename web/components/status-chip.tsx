@@ -6,8 +6,8 @@ export const STATUS_LABELS: Record<Status, string> = {
 };
 
 const STYLES: Record<Status, string> = {
-  "": "ring-1 ring-neutral-300 ring-inset", sent: "bg-lavender", followup_1: "bg-lavender",
-  followup_2: "bg-lavender", replied: "bg-lime", no_reply: "bg-neutral-200",
+  "": "ring-1 ring-neutral-300 ring-inset", sent: "bg-sage/15", followup_1: "bg-sage/15",
+  followup_2: "bg-sage/15", replied: "bg-sage text-white!", no_reply: "bg-neutral-200",
   bounced: "bg-red-100 text-red-800", skip: "bg-neutral-200",
 };
 

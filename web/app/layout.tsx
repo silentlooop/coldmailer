@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import Header from "@/components/header";
-import Sidebar from "@/components/sidebar";
-import { getConfig } from "@/lib/config";
+import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import Nav from "@/components/nav";
 import { getContacts, SheetError } from "@/lib/sheet";
-import { contactCounts, leftToday } from "@/lib/stats";
-import { nowIst } from "@/lib/time";
+import { contactCounts } from "@/lib/stats";
 import type { Contact } from "@/lib/types";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+const sans = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "coldmailer",
@@ -28,25 +26,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     console.error(error);
     problem = error instanceof SheetError || error instanceof Error ? error.message : "Unknown error";
   }
-  const config = getConfig();
-  const now = nowIst();
 
   return (
-    <html lang="en" className={`${jakarta.variable} antialiased`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} antialiased`}>
       <body className="min-h-screen text-ink">
-        <Sidebar queued={contactCounts(rows).queued} leftToday={leftToday(rows, config, now)} />
-        <div className="pl-[76px] lg:pl-60">
-          <main className="mx-auto max-w-[1400px] space-y-5 p-4 md:p-7">
-            <Header name={config.senderName} email={config.senderEmail} />
-            {problem ? (
-              <p role="alert" className="rounded-3xl bg-white p-8 text-sm">
-                Couldn&apos;t read the sheet: {problem}
-              </p>
-            ) : (
-              children
-            )}
-          </main>
-        </div>
+        <Nav queued={contactCounts(rows).queued} />
+        <main className="mx-auto max-w-6xl space-y-6 px-4 pt-8 pb-16 md:px-7">
+          {problem ? (
+            <p role="alert" className="rounded-3xl border p-8 text-sm">
+              Couldn&apos;t read the sheet: {problem}
+            </p>
+          ) : (
+            children
+          )}
+        </main>
       </body>
     </html>
   );
