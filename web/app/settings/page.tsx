@@ -4,7 +4,7 @@ import SettingsForm from "@/components/settings/settings-form";
 import { botStatus } from "@/lib/bot";
 import { getConfig } from "@/lib/config";
 import { isMock } from "@/lib/env";
-import { NUMBERS } from "@/lib/settings";
+import { NUMBERS, TABS } from "@/lib/settings";
 import { getContacts } from "@/lib/sheet";
 import { getTemplates } from "@/lib/templates";
 
@@ -19,7 +19,6 @@ export default async function Settings() {
     FOLLOWUP_2_DAYS: String(config.followup2Days),
     NO_REPLY_DAYS: String(config.noReplyDays),
     SENDER_NAME: config.senderName,
-    SHEET_TAB: config.sheetTab,
   };
 
   return (
@@ -28,12 +27,12 @@ export default async function Settings() {
       {isMock() ? (
         <p className="rounded-3xl bg-white p-6 text-sm">Editing is off with mock data.</p>
       ) : (
-        <ModeSwitch testRecipient={config.testRecipient} suggested={config.lastTestRecipient} tab={config.sheetTab} />
+        <ModeSwitch testRecipient={config.testRecipient} suggested={config.lastTestRecipient} tab={config.sheetTab} nextTab={config.testRecipient ? TABS.working : TABS.test} />
       )}
       <SettingsForm
         disabled={isMock()}
         values={values}
-        fields={[{ key: "SENDER_NAME", label: "Your name" }, { key: "SHEET_TAB", label: "Sheet tab" }, ...NUMBERS]}
+        fields={[{ key: "SENDER_NAME", label: "Your name" }, ...NUMBERS]}
       />
       {status && (
         <p className="rounded-3xl bg-white px-6 py-4 text-sm">
