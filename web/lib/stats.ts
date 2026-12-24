@@ -117,8 +117,11 @@ const isNewReply = (r: Contact, now: Date) =>
 export const newReplyCount = (rows: Contact[], now: Date) => rows.filter((r) => isNewReply(r, now)).length;
 
 
-/** Emails the bot can still send today: due follow-ups and queued contacts, capped by the limit. */
-export function leftToday(rows: Contact[], config: Config, now: Date) {
+/**
+ * Emails the bot can still send today: due follow-ups and queued contacts, capped by the limit.
+ * `by` is how far ahead a follow-up may fall due; the default is the rest of today.
+ */
+export function leftToday(rows: Contact[], config: Config, now: Date, by = addDays(startOfDay(now), 1)) {
   if (!isWorkingDay(now)) return 0;
   const today = startOfDay(now);
   const due = rows.filter((r) => {
@@ -127,7 +130,7 @@ export function leftToday(rows: Contact[], config: Config, now: Date) {
       : r.status === "followup_1" ? [r.followup_1_at, config.followup2Days]
       : ["", 0];
     const from = parse(last);
-    return from !== null && addWorkingDays(from, days) < addDays(today, 1);
+    return from !== null && addWorkingDays(from, days) <= by;
   }).length;
   const sentToday = between(sendTimes(rows), today, addDays(today, 1));
   const waiting = due + rows.filter((r) => r.status === "").length;

@@ -1,9 +1,9 @@
 # coldmailer dashboard
 
-A local control panel for the bot's Google Sheet. It never sends email.
+A local control panel for the bot's Google Sheet. No login.
 
 - **Overview:** sends, replies, queue and recent activity
-- **Contacts:** search and filter, add a contact, mark one as skip or replied
+- **Contacts:** search and filter, add a contact, mark one as skip or replied, send pending emails
 - **Settings:** sending limits, bot status and template previews (read-only)
 
 ## Run it
@@ -18,6 +18,8 @@ npm run dev
 
 Open http://localhost:3000. It starts with fake data.
 
+After that, you can double-click `Coldmailer.command` in the main folder instead.
+
 ## Use your own sheet
 Set up the bot first (see the main README) and run it once, so the sheet has all its columns. Then set this in `web/.env.local` and restart:
 
@@ -26,5 +28,10 @@ USE_MOCK_DATA=false
 ```
 
 The dashboard reads the sheet ID, tab, key file and limits from the bot's `.env`.
+
+## Sending
+**Send pending** on the Contacts page runs `python run.py send`. The bot keeps its usual limits:
+weekdays 09:30–18:00 IST, a few minutes between emails, and `DAILY_LIMIT` a day. Keep your Mac
+awake until it finishes.
 
 There is no login, so run it only on your own computer. Don't deploy it.

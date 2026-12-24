@@ -18,6 +18,12 @@ export const addDays = (d: Date, days: number) => new Date(d.getTime() + days * 
 
 export const isWorkingDay = (d: Date) => d.getUTCDay() !== 0 && d.getUTCDay() !== 6;
 
+/** The bot only sends Monday to Friday, 09:30-18:00. */
+export function inSendWindow(d: Date) {
+  const minutes = d.getUTCHours() * 60 + d.getUTCMinutes();
+  return isWorkingDay(d) && minutes >= 570 && minutes < 1080;
+}
+
 /** Monday 00:00 of the week containing d. */
 export const startOfWeek = (d: Date) => addDays(startOfDay(d), -((d.getUTCDay() + 6) % 7));
 
