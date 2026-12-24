@@ -36,7 +36,7 @@ export default function ContactDrawer({ contact, onClose }: { contact: Contact; 
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent className="overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="text-xl font-bold">{contact.name || contact.email}</SheetTitle>
+          <SheetTitle className="text-3xl font-normal">{contact.name || contact.email}</SheetTitle>
           <SheetDescription className="break-all">{contact.company} · {contact.email}</SheetDescription>
           <div className="mt-2"><StatusChip status={contact.status} /></div>
         </SheetHeader>
@@ -60,7 +60,7 @@ export default function ContactDrawer({ contact, onClose }: { contact: Contact; 
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
 
           {confirm ? (
-            <div className="rounded-2xl bg-neutral-100 p-4">
+            <div className="rounded-2xl bg-mist p-4">
               <p className="text-sm">
                 Mark as {confirm === "skip" ? "skipped" : "replied"}? The bot will stop emailing them, and this can only
                 be undone in the sheet.

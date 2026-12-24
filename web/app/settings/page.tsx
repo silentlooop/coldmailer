@@ -23,9 +23,9 @@ export default async function Settings() {
 
   return (
     <>
-      <PageTitle title="Settings" subtitle="Emails are sent on weekdays, 09:30–18:00 IST." />
+      <PageTitle title="Your" accent="settings." subtitle="Emails are sent on weekdays, 09:30–18:00 IST." />
       {isMock() ? (
-        <p className="rounded-3xl bg-white p-6 text-sm">Editing is off with mock data.</p>
+        <p className="rounded-3xl border p-6 text-sm">Editing is off with mock data.</p>
       ) : (
         <ModeSwitch testRecipient={config.testRecipient} suggested={config.lastTestRecipient} tab={config.sheetTab} nextTab={config.testRecipient ? TABS.working : TABS.test} />
       )}
@@ -35,7 +35,7 @@ export default async function Settings() {
         fields={[{ key: "SENDER_NAME", label: "Your name" }, ...NUMBERS]}
       />
       {status && (
-        <p className="rounded-3xl bg-white px-6 py-4 text-sm">
+        <p className="rounded-3xl border px-6 py-4 text-sm">
           <span className="font-semibold">Bot: </span>
           {status.stopped
             ? `stopped, login failed at ${status.stopped.at}`
@@ -46,8 +46,8 @@ export default async function Settings() {
         </p>
       )}
 
-      <section className="rounded-3xl bg-white p-6">
-        <h2 className="mb-2 font-semibold">Templates</h2>
+      <section className="rounded-3xl border p-6">
+        <h2 className="mb-2 font-serif text-2xl">Templates</h2>
         {templates.length === 0 ? (
           <p className="py-4 text-sm text-neutral-500">No templates yet</p>
         ) : (

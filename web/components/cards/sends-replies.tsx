@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { BarChart3 } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, type BarShapeProps } from "recharts";
 import { Card, Empty } from "./card";
 import type { series } from "@/lib/stats";
 
 type Data = ReturnType<typeof series>;
 
-const COLORS = { sent: "#ddf26b", replies: "#b8a9f5" };
+const COLORS = { sent: "#3f6b45", replies: "#0f1110" };
 
 export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthly: Data }) {
   const [by, setBy] = useState<"week" | "month">("week");
@@ -26,10 +25,10 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
     };
 
   const toggle = (
-    <div className="mr-1 flex rounded-full bg-white/10 p-1 text-xs">
+    <div className="flex rounded-full border p-1 text-xs">
       {(["week", "month"] as const).map((value) => (
         <button key={value} onClick={() => setBy(value)} aria-pressed={by === value}
-          className={`rounded-full px-3 py-1 ${by === value ? "bg-white text-ink" : "text-white/80"}`}>
+          className={`rounded-full px-3 py-1 ${by === value ? "bg-ink text-white" : "text-neutral-600"}`}>
           {value === "week" ? "Weekly" : "Monthly"}
         </button>
       ))}
@@ -37,7 +36,7 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
   );
 
   return (
-    <Card dark title="Sends & Replies" icon={BarChart3} action={toggle} className="md:col-span-2">
+    <Card title="Sends & replies" action={toggle} className="md:col-span-2">
       {total("sent") === 0 ? (
         <Empty>No emails sent yet</Empty>
       ) : (
@@ -45,8 +44,8 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
           <div className="flex gap-10">
             {(["sent", "replies"] as const).map((key) => (
               <div key={key} className="border-l-4 pl-3" style={{ borderColor: COLORS[key] }}>
-                <p className="text-4xl leading-none font-semibold tracking-tighter">{total(key)}</p>
-                <p className="mt-1 text-xs text-white/60">{key === "sent" ? "emails sent" : "replies"}</p>
+                <p className="font-serif text-4xl leading-none">{total(key)}</p>
+                <p className="mt-1 text-xs text-neutral-500">{key === "sent" ? "emails sent" : "replies"}</p>
               </div>
             ))}
           </div>
@@ -56,15 +55,15 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
                 <defs>
                   {(["sent", "replies"] as const).map((key) => (
                     <pattern key={key} id={`stripes-${key}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      <rect width="6" height="6" fill={COLORS[key]} opacity="0.12" />
-                      <rect width="2" height="6" fill={COLORS[key]} opacity="0.4" />
+                      <rect width="6" height="6" fill={COLORS[key]} opacity="0.15" />
+                      <rect width="2" height="6" fill={COLORS[key]} opacity="0.5" />
                     </pattern>
                   ))}
                 </defs>
                 <XAxis dataKey="label" tickLine={false} axisLine={false} interval={0}
-                  tick={{ fill: "#a3a3a3", fontSize: 11 }} />
-                <Tooltip cursor={{ fill: "#ffffff0d" }} itemStyle={{ color: "#fff" }}
-                  contentStyle={{ background: "#2c2c2e", border: 0, borderRadius: 12, fontSize: 12 }} />
+                  tick={{ fill: "#737373", fontSize: 11 }} />
+                <Tooltip cursor={{ fill: "#0f11100a" }}
+                  contentStyle={{ border: "1px solid #e6e6e1", borderRadius: 12, fontSize: 12 }} />
                 <Bar dataKey="sent" name="Sent" shape={shape("sent")} maxBarSize={24} isAnimationActive={false} />
                 <Bar dataKey="replies" name="Replies" shape={shape("replies")} maxBarSize={24} isAnimationActive={false} />
               </BarChart>
