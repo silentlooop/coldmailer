@@ -73,6 +73,7 @@ To see your contacts and replies in a browser, see [web/README.md](web/README.md
 - `python run.py preview 2`: show the next email for sheet row 2 without sending it
 - `python run.py check`: look for replies and bounces now
 - `python run.py tick`: do one run, sending at most one email
+- `python run.py send`: send everything that is due, at the normal pace and limits
 - Add `--dry-run` to any command to try it without sending or changing anything.
 
 ## If something goes wrong

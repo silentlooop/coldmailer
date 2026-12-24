@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Cold email sender: tick | status | check | preview <row>. See README.md."""
+"""Cold email sender: tick | send | status | check | preview <row>. See README.md."""
 import argparse
+import json
 import logging
+import os
 import random
+import signal
 import sys
+import threading
 from collections import Counter
 from datetime import datetime, timedelta
 from email.errors import MessageError
@@ -264,6 +268,82 @@ def tick(sheet, sender, inbox, now, state, cfg):
     return "nothing to send"
 
 
+# --- sending everything that is due ---
+
+STOPPED_BECAUSE = {
+    "nothing to send": "Nothing left to send.",
+    "backoff": "The mail server refused. Try again in 30 minutes.",
+    "unconfirmed": "The connection dropped during a send. Check that contact's notes.",
+    "auth-failed": "IITB login failed. Fix .env, then run: python run.py check",
+}
+
+
+def send_all(sheet, sender, inbox, cfg, stop, report):
+    """Repeat tick until nothing is due, waiting out the pacing. Returns (emails sent, why it ended)."""
+    sent = 0
+    while not stop.is_set():
+        now = timing.now_ist()
+        if not timing.in_window(now):
+            return sent, f"The send window is closed. It opens {timing.fmt(timing.next_open(now))} IST."
+        # locked per email, so a scheduled run can still check replies during the waits
+        with file_lock(cfg.state_file.with_suffix(".lock")) as locked:
+            result = tick(sheet, sender, inbox, now, State(cfg.state_file), cfg) if locked else "busy"
+        if result in ("sent", "bounced"):
+            sent += result == "sent"
+            report(sent, "Sending")
+        elif result == "busy":
+            stop.wait(5)
+        elif result == "waiting":
+            rows = sheet.rows()
+            if not (due_followups(rows, now, cfg) or new_rows(rows, now, cfg)):
+                return sent, STOPPED_BECAUSE["nothing to send"]
+            state = State(cfg.state_file)
+            when = next_send_time(state, Limiter(cfg, now, state.get("limiter")), now)
+            if when.date() != now.date():
+                return sent, "Today's limit or send window is used up."
+            report(sent, f"Next email at {when:%H:%M} IST")
+            stop.wait(max(1, (when - now).total_seconds()))
+        else:
+            return sent, STOPPED_BECAUSE[result]
+    return sent, "Stopped."
+
+
+def run_send(cfg):
+    """The `send` command. send.json tells the dashboard how it is going."""
+    path = cfg.state_file.with_name("send.json")
+    count = 0
+
+    def report(sent, message, running=True):
+        nonlocal count
+        count = sent
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps({"pid": os.getpid(), "running": running, "sent": sent, "message": message}))
+        os.replace(tmp, path)
+        if sys.stdout.isatty():
+            print(f"{sent} sent. {message}")
+
+    stop = threading.Event()
+    for number in (signal.SIGINT, signal.SIGTERM):  # finish the current email, then stop
+        signal.signal(number, lambda *_: stop.set())
+    with file_lock(path.with_suffix(".lock")) as locked:
+        if not locked:
+            print("Already sending.")
+            return 0
+        report(0, "Starting")
+        try:
+            sheet = open_sheet(cfg)
+            sent, why = send_all(sheet, Mailer(cfg), Inbox(cfg), cfg, stop, report)
+            unsendable = sum(r.status == "queued" and r["notes"].startswith(NOT_SENT) for r in sheet.rows())
+        except Exception as e:  # e.g. no network
+            event("send failed", None, f"{type(e).__name__}: {e}", logging.ERROR)
+            report(count, f"Sending failed: {type(e).__name__}. See coldmailer.log.", running=False)
+            return 1
+        if unsendable:
+            why += f" {unsendable} could not be sent; see their notes."
+        report(sent, why, running=False)
+        return 0
+
+
 # --- command line ---
 
 def show_status(sheet, now, state, cfg):
@@ -339,20 +419,24 @@ def execute(args, cfg):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Sheet-driven cold email sender")
-    parser.add_argument("command", choices=("tick", "status", "check", "preview"),
-                        help="tick: one run; status: summary; check: reply scan only; "
+    parser.add_argument("command", choices=("tick", "send", "status", "check", "preview"),
+                        help="tick: one run; send: everything due now; status: summary; check: reply scan only; "
                              "preview: show a row's next email")
     parser.add_argument("row", type=int, nargs="?", help="sheet row number (preview only)")
     parser.add_argument("--dry-run", action="store_true", help="no sending, sheet writes or state changes")
     args = parser.parse_args(argv)
     if (args.command == "preview") != (args.row is not None):
         parser.error("preview needs a row number; the other commands take none")
+    if args.command == "send" and args.dry_run:
+        parser.error("send has no dry run; use preview or tick --dry-run")
     try:
         cfg = config.load()
     except config.ConfigError as e:
         print(e, file=sys.stderr)
         return 2
     setup_logging(cfg, args.dry_run)
+    if args.command == "send":
+        return run_send(cfg)
     try:
         if args.dry_run or args.command in ("status", "preview"):
             return execute(args, cfg)
