@@ -31,7 +31,7 @@ export default function ModeSwitch({ testRecipient, suggested, tab, nextTab }: P
         </span>
       </p>
       <Dialog open={open} onOpenChange={(next) => { setOpen(next); setError(""); setAddress(suggested); }}>
-        <DialogTrigger className={`h-11 rounded-full px-5 text-sm font-semibold italic ${testing ? "bg-ink text-white" : "bg-white text-ink"}`}>
+        <DialogTrigger className={`h-11 rounded-full px-5 font-serif text-xl italic ${testing ? "bg-ink text-white" : "bg-white text-ink"}`}>
           Switch to {testing ? "working" : "test"} mode
         </DialogTrigger>
         <DialogContent>
@@ -51,7 +51,7 @@ export default function ModeSwitch({ testRecipient, suggested, tab, nextTab }: P
               </label>
             )}
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-            <button disabled={pending} className="h-10 w-full rounded-full bg-ink text-sm font-semibold italic text-white disabled:opacity-50">
+            <button disabled={pending} className="h-10 w-full rounded-full bg-ink font-serif text-xl italic text-white disabled:opacity-50">
               {pending ? "Saving…" : `Switch to ${testing ? "working" : "test"} mode`}
             </button>
           </form>
