@@ -9,8 +9,8 @@ import { getContacts } from "@/lib/sheet";
 import { leftToday } from "@/lib/stats";
 import { inSendWindow, nowIst } from "@/lib/time";
 
-export default async function Contacts({ searchParams }: { searchParams: Promise<{ q?: string; status?: string }> }) {
-  const { q = "", status = "all" } = await searchParams;
+export default async function Contacts({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  const { status = "all" } = await searchParams;
   const contacts = await getContacts();
   const config = getConfig();
   const now = nowIst();
@@ -28,8 +28,8 @@ export default async function Contacts({ searchParams }: { searchParams: Promise
         <AddContact />
       </PageTitle>
       <SendPanel initial={await sendStatus()} pending={pending} blocked={blocked} testRecipient={config.testRecipient} />
-      {/* a new search from the header resets the filters */}
-      <ContactsTable key={`${q}|${status}`} contacts={contacts} initialQuery={q} initialStatus={status} />
+      {/* a new status in the address resets the filters */}
+      <ContactsTable key={status} contacts={contacts} initialStatus={status} />
     </>
   );
 }

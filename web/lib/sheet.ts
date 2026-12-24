@@ -6,7 +6,7 @@ import { nowIst, stamp } from "./time";
 import { COLUMNS, type Contact, type ContactRef, type Status } from "./types";
 
 // same rule the bot applies before sending
-const EMAIL = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+export const EMAIL = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 
 /** A problem the user can fix; its message is safe to show. */
 export class SheetError extends Error {}

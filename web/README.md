@@ -4,7 +4,7 @@ A local control panel for the bot's Google Sheet. No login.
 
 - **Overview:** sends, replies, queue and recent activity
 - **Contacts:** search and filter, add a contact, mark one as skip or replied, send pending emails
-- **Settings:** sending limits, bot status and template previews (read-only)
+- **Settings:** switch between test and working mode, edit limits, preview templates
 
 ## Run it
 You need Node.js 20.12 or newer.
@@ -27,7 +27,8 @@ Set up the bot first (see the main README) and run it once, so the sheet has all
 USE_MOCK_DATA=false
 ```
 
-The dashboard reads the sheet ID, tab, key file and limits from the bot's `.env`.
+The dashboard reads the sheet ID, tab, key file and limits from the bot's `.env`, and the Settings
+page saves changes back to it. Login details are never shown or changed there.
 
 ## Sending
 **Send pending** on the Contacts page runs `python run.py send`. The bot keeps its usual limits:

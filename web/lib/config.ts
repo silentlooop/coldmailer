@@ -14,6 +14,8 @@ export function getConfig() {
     paceBurst: number("PACE_BURST", 2),
     paceRefillSeconds: number("PACE_REFILL_SECONDS", 300),
     testRecipient: values.TEST_RECIPIENT ?? "",
+    lastTestRecipient: values.LAST_TEST_RECIPIENT ?? "",
+    sheetTab: values.SHEET_TAB ?? "",
     senderName: values.SENDER_NAME || "Demo Student",
     senderEmail: values.LDAP_ID ? `${values.LDAP_ID}@iitb.ac.in` : "demo@example.com",
   };

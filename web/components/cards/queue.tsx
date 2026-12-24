@@ -4,7 +4,7 @@ import { Card, Empty, Stat } from "./card";
 export default function Queue({ queued, dailyLimit }: { queued: number; dailyLimit: number }) {
   const days = Math.ceil(queued / dailyLimit);
   return (
-    <Card title="Queue" icon={ListOrdered} link={{ href: "/contacts?status=queued", label: "View queue" }}>
+    <Card title="Queue" icon={ListOrdered}>
       {queued === 0 ? (
         <Empty>No contacts queued</Empty>
       ) : (
