@@ -38,10 +38,10 @@ function a1(row: number, column: number) {
   return `${letters}${row}`;
 }
 
-function googleTable(): Table {
+function googleTable(tabName?: string): Table {
   const values = env();
   const sheetId = values.SPREADSHEET_ID;
-  const tab = values.SHEET_TAB;
+  const tab = tabName ?? values.SHEET_TAB;
   const keyFile = values.SERVICE_ACCOUNT_FILE;
   if (!sheetId || !tab || !keyFile) {
     throw new Error("Set SPREADSHEET_ID, SHEET_TAB and SERVICE_ACCOUNT_FILE in the bot's .env.");
@@ -76,4 +76,5 @@ function googleTable(): Table {
   };
 }
 
-export const openTable = () => (isMock() ? mockTable() : googleTable());
+/** `tabName` overrides the tab set in .env. */
+export const openTable = (tabName?: string) => (isMock() ? mockTable() : googleTable(tabName));

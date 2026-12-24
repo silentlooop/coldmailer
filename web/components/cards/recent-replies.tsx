@@ -6,7 +6,7 @@ import { timeAgo } from "@/lib/time";
 
 export default function RecentReplies({ replies, now }: { replies: ReturnType<typeof recentReplies>; now: Date }) {
   return (
-    <Card title="Recent Replies" icon={Reply} link={{ href: "/contacts?status=replied", label: "View all replies" }}
+    <Card title="Recent Replies" icon={Reply}
       className="md:col-span-2 xl:col-span-3">
       {replies.length === 0 ? (
         <Empty>No replies yet</Empty>

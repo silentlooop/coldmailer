@@ -10,7 +10,7 @@ const clock = (hour: number) => `${String(Math.floor(hour)).padStart(2, "0")}:30
 export default function SendingActivity({ data }: { data: ReturnType<typeof activity> }) {
   const empty = data.columns.every((c) => c.counts.every((n) => n === 0));
   return (
-    <Card title="Sending Activity" icon={Grid3x3} link={{ href: "/contacts", label: "View contacts" }}
+    <Card title="Sending Activity" icon={Grid3x3}
       className="md:col-span-2 xl:col-span-1">
       <Stat value={data.thisWeek} unit="this week" change={data.change} />
       {empty ? (

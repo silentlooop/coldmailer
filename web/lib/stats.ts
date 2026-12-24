@@ -10,7 +10,6 @@ export const RANGES = { week: "This week", month: "This month", all: "All time" 
 export type Range = keyof typeof RANGES;
 
 export const HEAT_HOURS = [9.5, 10.5, 11.5, 12.5, 13.5, 14.5, 15.5, 16.5, 17.5];
-const NEW_REPLY_DAYS = 7;
 
 const stamps = (rows: Contact[], columns: (keyof Contact)[]) =>
   rows.flatMap((r) => columns.map((c) => parse(r[c])).filter((d): d is Date => d !== null));
@@ -110,11 +109,6 @@ export function recentReplies(rows: Contact[]) {
     .sort((a, b) => b.at.getTime() - a.at.getTime())
     .slice(0, 5);
 }
-
-const isNewReply = (r: Contact, now: Date) =>
-  r.status === "replied" && (parse(r.replied_at) ?? 0) >= addDays(now, -NEW_REPLY_DAYS);
-
-export const newReplyCount = (rows: Contact[], now: Date) => rows.filter((r) => isNewReply(r, now)).length;
 
 
 /**

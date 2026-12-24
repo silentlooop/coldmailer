@@ -11,10 +11,10 @@ const select = "h-11 rounded-full bg-white px-4 text-sm";
 // rows can share an email, so the company is part of the identity
 const idOf = (c: Contact) => `${c.email}|${c.company}`;
 
-type Props = { contacts: Contact[]; initialQuery: string; initialStatus: string };
+type Props = { contacts: Contact[]; initialStatus: string };
 
-export default function ContactsTable({ contacts, initialQuery, initialStatus }: Props) {
-  const [query, setQuery] = useState(initialQuery);
+export default function ContactsTable({ contacts, initialStatus }: Props) {
+  const [query, setQuery] = useState("");
   const [status, setStatus] = useState(initialStatus);
   const [company, setCompany] = useState("all");
   const [openId, setOpenId] = useState("");

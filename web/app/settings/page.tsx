@@ -1,61 +1,51 @@
-import { Lock } from "lucide-react";
 import PageTitle from "@/components/page-title";
+import ModeSwitch from "@/components/settings/mode-switch";
+import SettingsForm from "@/components/settings/settings-form";
 import { botStatus } from "@/lib/bot";
 import { getConfig } from "@/lib/config";
 import { isMock } from "@/lib/env";
+import { NUMBERS } from "@/lib/settings";
 import { getContacts } from "@/lib/sheet";
 import { getTemplates } from "@/lib/templates";
-
-function Panel({ title, rows }: { title: string; rows: [string, string][] }) {
-  return (
-    <section className="rounded-3xl bg-white p-6">
-      <h2 className="mb-2 flex items-center gap-2 font-semibold">
-        {title} <Lock aria-label="Read-only" className="size-3.5 text-neutral-400" />
-      </h2>
-      <dl className="divide-y text-sm">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-4 py-3">
-            <dt className="text-neutral-600">{label}</dt>
-            <dd className="text-right font-semibold break-words">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
 
 export default async function Settings() {
   const config = getConfig();
   const status = await botStatus(config);
   const templates = await getTemplates(await getContacts());
-  const days = (n: number) => `${n} working ${n === 1 ? "day" : "days"}`;
+  const values = {
+    DAILY_LIMIT: String(config.dailyLimit),
+    MAX_NEW_PER_COMPANY_PER_DAY: String(config.maxNewPerCompany),
+    FOLLOWUP_1_DAYS: String(config.followup1Days),
+    FOLLOWUP_2_DAYS: String(config.followup2Days),
+    NO_REPLY_DAYS: String(config.noReplyDays),
+    SENDER_NAME: config.senderName,
+    SHEET_TAB: config.sheetTab,
+  };
 
   return (
     <>
-      <PageTitle title="Settings" subtitle="Read-only. Change limits in the bot's .env and emails in its templates folder." />
-      {config.testRecipient && (
-        <p className="rounded-2xl bg-lime px-5 py-3 text-sm font-semibold">
-          Test mode: every email goes to {config.testRecipient}
+      <PageTitle title="Settings" subtitle="Emails are sent on weekdays, 09:30–18:00 IST." />
+      {isMock() ? (
+        <p className="rounded-3xl bg-white p-6 text-sm">Editing is off with mock data.</p>
+      ) : (
+        <ModeSwitch testRecipient={config.testRecipient} suggested={config.lastTestRecipient} tab={config.sheetTab} />
+      )}
+      <SettingsForm
+        disabled={isMock()}
+        values={values}
+        fields={[{ key: "SENDER_NAME", label: "Your name" }, { key: "SHEET_TAB", label: "Sheet tab" }, ...NUMBERS]}
+      />
+      {status && (
+        <p className="rounded-3xl bg-white px-6 py-4 text-sm">
+          <span className="font-semibold">Bot: </span>
+          {status.stopped
+            ? `stopped, login failed at ${status.stopped.at}`
+            : status.backoffUntil
+              ? `paused until ${status.backoffUntil}`
+              : "no errors"}
+          . Last reply check: {status.lastCheck ?? "never"}. Left today: {status.tokensLeft} of {config.dailyLimit}.
         </p>
       )}
-      <div className="grid items-start gap-3 lg:grid-cols-2">
-        <Panel title="Sending" rows={[
-          ["Send window", "Mon–Fri, 09:30–18:00 IST"],
-          ["Daily limit", `${config.dailyLimit} emails`],
-          ["Follow-up 1", `${days(config.followup1Days)} after the first email`],
-          ["Follow-up 2", `${days(config.followup2Days)} after follow-up 1`],
-        ]} />
-        <Panel title="Bot status" rows={[
-          ["Data", isMock() ? "Mock data" : "Google Sheet"],
-          ...(status
-            ? ([
-                ["State", status.stopped ? `Stopped: login failed at ${status.stopped.at}` : status.backoffUntil ? `Paused until ${status.backoffUntil}` : "No errors recorded"],
-                ["Last reply check", status.lastCheck ?? "Never"],
-                ["Tokens left today", `${status.tokensLeft} of ${config.dailyLimit}`],
-              ] as [string, string][])
-            : []),
-        ]} />
-      </div>
 
       <section className="rounded-3xl bg-white p-6">
         <h2 className="mb-2 font-semibold">Templates</h2>

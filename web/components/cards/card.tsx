@@ -1,18 +1,15 @@
-import Link from "next/link";
-import { MoreVertical, type LucideIcon } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import type { LucideIcon } from "lucide-react";
 
 type Props = {
   title: string;
   icon: LucideIcon;
-  link: { href: string; label: string };
   action?: React.ReactNode;
   dark?: boolean;
   className?: string;
   children: React.ReactNode;
 };
 
-export function Card({ title, icon: Icon, link, action, dark, className = "", children }: Props) {
+export function Card({ title, icon: Icon, action, dark, className = "", children }: Props) {
   return (
     <section className={`flex min-w-0 flex-col rounded-3xl p-5 ${dark ? "bg-ink text-white" : "bg-white"} ${className}`}>
       <header className="mb-4 flex flex-wrap items-center gap-3">
@@ -20,17 +17,7 @@ export function Card({ title, icon: Icon, link, action, dark, className = "", ch
           <Icon className="size-[18px]" />
         </span>
         <h2 className="font-semibold">{title}</h2>
-        <div className="ml-auto flex items-center gap-1">
-          {action}
-          <DropdownMenu>
-            <DropdownMenuTrigger aria-label={`${title} options`} className={`rounded-full p-1.5 ${dark ? "hover:bg-white/10" : "hover:bg-neutral-100"}`}>
-              <MoreVertical className="size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuItem render={<Link href={link.href} />}>{link.label}</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+        {action && <div className="ml-auto">{action}</div>}
       </header>
       {children}
     </section>

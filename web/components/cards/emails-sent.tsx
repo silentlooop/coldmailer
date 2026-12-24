@@ -11,16 +11,17 @@ type Props = {
 const BAR = ["bg-lavender", "bg-ink", "bg-lime"];
 
 export default function EmailsSent({ sent, counts, period }: Props) {
-  // bubble area follows the count, with a floor so the number still fits
-  const size = (n: number) => `${Math.max(32, Math.sqrt(n / Math.max(1, counts.emailed)) * 66)}%`;
+  // bubble area follows the count; the limits keep each number readable and uncovered
+  const size = (n: number, max: number) =>
+    `${Math.min(max, Math.max(32, Math.sqrt(n / Math.max(1, counts.emailed)) * 66))}%`;
   const bubbles = [
-    { label: "sent", value: counts.emailed, style: "bg-lavender text-ink left-0 top-0" },
-    { label: "no reply", value: counts.noReply, style: "bg-ink text-white right-0 top-[8%]" },
-    { label: "replied", value: counts.replied, style: "bg-lime text-ink left-[34%] bottom-0 z-[1]" },
+    { label: "sent", value: counts.emailed, max: 66, style: "bg-lavender text-ink left-0 top-0" },
+    { label: "no reply", value: counts.noReply, max: 36, style: "bg-ink text-white right-0 top-[8%]" },
+    { label: "replied", value: counts.replied, max: 44, style: "bg-lime text-ink left-[44%] bottom-0 z-[1]" },
   ];
 
   return (
-    <Card title="Emails Sent" icon={Send} link={{ href: "/contacts", label: "View contacts" }} className="xl:row-span-2">
+    <Card title="Emails Sent" icon={Send} className="xl:row-span-2">
       <Stat value={sent.total} unit={`sent ${period}`} change={sent.change} />
       {counts.emailed === 0 ? (
         <Empty>No emails sent yet</Empty>
@@ -28,8 +29,8 @@ export default function EmailsSent({ sent, counts, period }: Props) {
         <>
           <div className="relative mx-auto my-auto aspect-[1/0.82] w-full max-w-80" role="img"
             aria-label={bubbles.map((b) => `${b.value} ${b.label}`).join(", ")}>
-            {bubbles.map((b) => (
-              <div key={b.label} style={{ width: size(b.value) }}
+            {bubbles.filter((b) => b.value > 0).map((b) => (
+              <div key={b.label} style={{ width: size(b.value, b.max) }}
                 className={`absolute flex aspect-square flex-col items-center justify-center rounded-full ring-2 ring-white ${b.style}`}>
                 <span className="text-2xl font-bold tracking-tighter sm:text-3xl">{b.value}</span>
                 <span className="text-[11px]">{b.label}</span>
