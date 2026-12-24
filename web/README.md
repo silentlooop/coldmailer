@@ -1,6 +1,6 @@
 # coldmailer dashboard
 
-A local control panel for the bot's Google Sheet. No login.
+A local control panel for the bot's Google Sheet. No login. [Demo with sample data](https://coldmailer-flame.vercel.app).
 
 - **Overview:** sends, replies, queue and recent activity
 - **Contacts:** search and filter, add a contact, mark one as skip or replied, send pending emails
@@ -40,6 +40,5 @@ awake until it finishes.
 There is no login, so only run it with your real sheet on your own computer.
 
 ## Deploy a demo to Vercel
-In the Vercel project, set **Settings → Build and Deployment → Root Directory** to `web`, then
-redeploy. The deployed copy always shows sample data: it can't read your sheet, save settings or
-send email.
+Import the repo in Vercel and set **Root Directory** to `web`. Every push to `main` then deploys.
+The deployed copy always shows sample data: it can't read your sheet, save settings or send email.

@@ -1,6 +1,10 @@
 # coldmailer
 Sends your cold emails from your IITB account and follows up twice if nobody replies. Your Google Sheet shows what happened to each contact. Once someone replies, the bot stops emailing them and you take over.
 
+It has two parts:
+- **The bot** (this folder, Python) sends the emails.
+- **The dashboard** ([web/](web/README.md)) shows contacts and replies in your browser. [Demo with sample data](https://coldmailer-flame.vercel.app).
+
 ## 1. Install
 You need Python 3.10 or newer from [python.org](https://www.python.org/downloads/) or Homebrew. Don't use Apple's `/usr/bin/python3`; it can't connect to IITB. On a Mac, keep this folder out of Desktop, Documents and Downloads, or automatic runs may be blocked.
 
@@ -40,13 +44,13 @@ Git ignores your company templates, `.env`, keys, resume and logs, so they stay 
 ## 5. Test with your own Gmail
 Emails only go out Monday to Friday, 09:30–18:00 IST, so test then.
 
-1. Add a separate tab called `Test` with the same three headings. Add one row: your name, `test@example.com`, `Example Company`.
-2. In `.env`, set `SHEET_TAB=Test`, `TEST_RECIPIENT=` your Gmail address, `FOLLOWUP_1_DAYS=0` and `FOLLOWUP_2_DAYS=0`.
+1. Add a separate tab called `test` with the same three headings. Add one row: your name, `test@example.com`, `Example Company`.
+2. In `.env`, set `SHEET_TAB=test`, `TEST_RECIPIENT=` your Gmail address, `FOLLOWUP_1_DAYS=0` and `FOLLOWUP_2_DAYS=0`.
 3. Run `python run.py preview 2` to see the email, then `python run.py tick` to send it. It arrives in Gmail, and the sheet says `sent`.
 4. Wait 2 minutes and run `python run.py tick` again. The follow-up arrives, and the sheet says `followup_1`.
 5. Reply from Gmail. Once the reply is in your IITB inbox, run `python run.py check`. The sheet says `replied`.
 6. Wait 5 minutes and run `python run.py tick` once more. It prints `nothing to send`, and no second follow-up arrives.
-7. **Before real sending:** clear `TEST_RECIPIENT`, and set `SHEET_TAB` back to your real tab, `FOLLOWUP_1_DAYS=4` and `FOLLOWUP_2_DAYS=5`.
+7. **Before real sending:** clear `TEST_RECIPIENT`, and set `SHEET_TAB` to your real tab (`outreach` if you use the dashboard), `FOLLOWUP_1_DAYS=4` and `FOLLOWUP_2_DAYS=5`.
 
 ## 6. Run it automatically
 **Mac:** to install it (runs every 3 minutes while your Mac is awake):
@@ -66,7 +70,9 @@ rm ~/Library/LaunchAgents/com.coldmailer.plist
 Then just add contacts to the sheet. Leave `status` blank to send, or type `skip` to make the bot ignore a row.
 
 ## Dashboard
-To see your contacts and replies in a browser, see [web/README.md](web/README.md).
+Add contacts, send what's due and switch between test and working mode from your browser. See [web/README.md](web/README.md) to run it.
+
+The switch expects two tabs in your sheet, `test` and `outreach`.
 
 ## Commands
 - `python run.py status`: totals, emails sent today and the next possible send time
