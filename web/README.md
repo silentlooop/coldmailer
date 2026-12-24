@@ -30,6 +30,8 @@ USE_MOCK_DATA=false
 The dashboard reads the sheet ID, tab, key file and limits from the bot's `.env`, and the Settings
 page saves changes back to it. Login details are never shown or changed there.
 
+Test mode uses the sheet's `test` tab and working mode uses `outreach`. Switching mode changes both.
+
 ## Sending
 **Send pending** on the Contacts page runs `python run.py send`. The bot keeps its usual limits:
 weekdays 09:30–18:00 IST, a few minutes between emails, and `DAILY_LIMIT` a day. Keep your Mac

@@ -16,7 +16,10 @@ export const NUMBERS = [
   { key: "NO_REPLY_DAYS", label: "Working days before no reply", min: 0, max: 60 },
 ] as const;
 
-export type SettingsInput = Record<(typeof NUMBERS)[number]["key"] | "SENDER_NAME" | "SHEET_TAB", string>;
+export type SettingsInput = Record<(typeof NUMBERS)[number]["key"] | "SENDER_NAME", string>;
+
+/** Each mode has its own tab, so test sends never mark a real contact as emailed. */
+export const TABS = { test: "test", working: "outreach" };
 
 // a quote, backslash or line break would change how the rest of the file is read
 const plain = (value: string) => value !== "" && !/['\\\r\n]/.test(value);
@@ -43,21 +46,8 @@ export async function saveSettings(input: SettingsInput) {
     }
     changes[key] = value;
   }
-  for (const key of ["SENDER_NAME", "SHEET_TAB"] as const) {
-    changes[key] = String(input[key]).trim();
-    if (!plain(changes[key])) throw new SheetError("Name and tab can't be empty or contain quotes or backslashes.");
-  }
-
-  // a wrong tab name would leave every page unable to load, so try it first
-  if (!isMock()) {
-    const header = await openTable(changes.SHEET_TAB)
-      .read()
-      .then((rows) => rows[0] ?? [])
-      .catch(() => null);
-    if (!header?.some((h) => h.trim().toLowerCase() === "email")) {
-      throw new SheetError(`Couldn't find a tab "${changes.SHEET_TAB}" with an email column.`);
-    }
-  }
+  changes.SENDER_NAME = String(input.SENDER_NAME).trim();
+  if (!plain(changes.SENDER_NAME)) throw new SheetError("Name can't be empty or contain quotes or backslashes.");
   await save(changes);
 }
 
@@ -65,6 +55,18 @@ export async function saveSettings(input: SettingsInput) {
 export async function setTestRecipient(address: string, previous: string) {
   const recipient = address.trim();
   if (recipient && !(EMAIL.test(recipient) && plain(recipient))) throw new SheetError("Enter a valid email address.");
+
+  // a missing tab would leave every page unable to load, so try it first
+  const tab = recipient ? TABS.test : TABS.working;
+  if (!isMock()) {
+    const header = await openTable(tab)
+      .read()
+      .then((rows) => rows[0] ?? [])
+      .catch(() => null);
+    if (!header?.some((h) => h.trim().toLowerCase() === "email")) {
+      throw new SheetError(`Couldn't find a tab "${tab}" with an email column.`);
+    }
+  }
   // the old address is kept so test mode can be switched back on
-  await save({ TEST_RECIPIENT: recipient, ...(previous && { LAST_TEST_RECIPIENT: previous }) });
+  await save({ TEST_RECIPIENT: recipient, SHEET_TAB: tab, ...(previous && { LAST_TEST_RECIPIENT: previous }) });
 }

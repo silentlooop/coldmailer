@@ -4,9 +4,9 @@ import { useState, useTransition } from "react";
 import { setMode } from "@/app/settings/actions";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-type Props = { testRecipient: string; suggested: string; tab: string };
+type Props = { testRecipient: string; suggested: string; tab: string; nextTab: string };
 
-export default function ModeSwitch({ testRecipient, suggested, tab }: Props) {
+export default function ModeSwitch({ testRecipient, suggested, tab, nextTab }: Props) {
   const testing = testRecipient !== "";
   const [open, setOpen] = useState(false);
   const [address, setAddress] = useState(suggested);
@@ -39,8 +39,8 @@ export default function ModeSwitch({ testRecipient, suggested, tab }: Props) {
             <DialogTitle>Switch to {testing ? "working" : "test"} mode?</DialogTitle>
             <DialogDescription>
               {testing
-                ? `Emails will go to the real people in the "${tab}" tab. If that tab has rows marked sent during testing, delete them first, or those people get follow-ups.`
-                : "Every email will go to the address below instead of your contacts."}
+                ? `The sheet changes to the "${nextTab}" tab, and emails go to the real people in it.`
+                : `The sheet changes to the "${nextTab}" tab, and every email goes to the address below.`}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={submit} className="space-y-3">
