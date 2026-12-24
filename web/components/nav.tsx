@@ -26,7 +26,7 @@ export default function Nav({ queued }: { queued: number }) {
           ))}
         </nav>
         {/* opens the send panel, which asks before anything is sent */}
-        <Link href="/contacts" className="flex h-10 items-center gap-2 justify-self-end rounded-full bg-ink px-5 text-sm font-medium text-white">
+        <Link href="/contacts" className="flex h-10 items-center gap-2 justify-self-end rounded-full bg-ink button-text px-5 text-white">
           Send pending <ArrowUpRight className="size-4" />
         </Link>
       </div>

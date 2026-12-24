@@ -98,3 +98,10 @@
     @apply font-sans;
   }
 }
+/* button labels use the heading serif, which only has a regular weight */
+@utility button-text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+}

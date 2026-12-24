@@ -66,16 +66,16 @@ export default function ContactDrawer({ contact, onClose }: { contact: Contact; 
                 be undone in the sheet.
               </p>
               <div className="mt-3 flex gap-2">
-                <button disabled={pending} onClick={() => apply(confirm)} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+                <button disabled={pending} onClick={() => apply(confirm)} className="rounded-full bg-ink button-text px-4 py-1.5 text-white disabled:opacity-50">
                   {pending ? "Saving…" : "Confirm"}
                 </button>
-                <button disabled={pending} onClick={() => setConfirm(null)} className="rounded-full px-4 py-2 text-sm">Cancel</button>
+                <button disabled={pending} onClick={() => setConfirm(null)} className="rounded-full button-text px-4 py-1.5">Cancel</button>
               </div>
             </div>
           ) : (
             <div className="flex flex-wrap gap-2">
               {actions.map((a) => (
-                <button key={a.status} onClick={() => setConfirm(a.status)} className="rounded-full border px-4 py-2 text-sm font-semibold">
+                <button key={a.status} onClick={() => setConfirm(a.status)} className="rounded-full border button-text px-4 py-1.5">
                   {a.label}
                 </button>
               ))}

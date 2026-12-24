@@ -32,7 +32,7 @@ export default function AddContact() {
 
   return (
     <Dialog open={open} onOpenChange={(next) => { setOpen(next); setError(""); }}>
-      <DialogTrigger className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white">
+      <DialogTrigger className="flex h-11 items-center gap-2 rounded-full bg-ink button-text px-5 text-white">
         <Plus className="size-4" /> Add contact
       </DialogTrigger>
       <DialogContent>
@@ -48,7 +48,7 @@ export default function AddContact() {
             </label>
           ))}
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-          <button disabled={pending} className="h-10 w-full rounded-full bg-ink text-sm font-semibold text-white disabled:opacity-50">
+          <button disabled={pending} className="h-10 w-full rounded-full bg-ink button-text text-white disabled:opacity-50">
             {pending ? "Adding…" : "Add to queue"}
           </button>
         </form>

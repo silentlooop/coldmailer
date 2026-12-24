@@ -55,12 +55,12 @@ export default function SendPanel({ initial, pending, blocked, testRecipient }: 
       </p>
 
       {current.running ? (
-        <button disabled={busy} onClick={() => act(stop)} className="h-11 rounded-full border px-5 text-sm font-semibold disabled:opacity-50">
+        <button disabled={busy} onClick={() => act(stop)} className="h-11 rounded-full border button-text px-5 disabled:opacity-50">
           Stop
         </button>
       ) : (
         <Dialog open={confirming} onOpenChange={setConfirming}>
-          <DialogTrigger disabled={!!blocked} title={blocked} className="flex h-11 items-center gap-2 rounded-full bg-sage px-5 text-sm font-semibold text-white disabled:bg-mist disabled:text-neutral-500">
+          <DialogTrigger disabled={!!blocked} title={blocked} className="flex h-11 items-center gap-2 rounded-full bg-sage button-text px-5 text-white disabled:bg-mist disabled:text-neutral-500">
             <Send className="size-4" /> Send pending
           </DialogTrigger>
           <DialogContent>
@@ -71,7 +71,7 @@ export default function SendPanel({ initial, pending, blocked, testRecipient }: 
                 The bot sends 2 at once, then one every few minutes. Keep your Mac awake until it finishes.
               </DialogDescription>
             </DialogHeader>
-            <button disabled={busy} onClick={() => act(send)} className="h-10 rounded-full bg-ink text-sm font-semibold text-white disabled:opacity-50">
+            <button disabled={busy} onClick={() => act(send)} className="h-10 rounded-full bg-ink button-text text-white disabled:opacity-50">
               {busy ? "Starting…" : "Send"}
             </button>
           </DialogContent>

@@ -35,7 +35,7 @@ export default function SettingsForm({ fields, values, disabled }: { fields: Fie
         ))}
       </fieldset>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button disabled={disabled || pending} className="h-10 rounded-full bg-ink px-6 text-sm font-semibold text-white disabled:opacity-50">
+        <button disabled={disabled || pending} className="h-10 rounded-full bg-ink button-text px-6 text-white disabled:opacity-50">
           {pending ? "Saving…" : "Save"}
         </button>
         <p role="status" className={`text-sm ${result && "error" in result ? "text-red-700" : "text-neutral-600"}`}>

@@ -25,10 +25,10 @@ export default function SendsReplies({ weekly, monthly }: { weekly: Data; monthl
     };
 
   const toggle = (
-    <div className="flex rounded-full border p-1 text-xs">
+    <div className="flex rounded-full border p-1">
       {(["week", "month"] as const).map((value) => (
         <button key={value} onClick={() => setBy(value)} aria-pressed={by === value}
-          className={`rounded-full px-3 py-1 ${by === value ? "bg-ink text-white" : "text-neutral-600"}`}>
+          className={`button-text rounded-full px-3 py-0.5 ${by === value ? "bg-ink text-white" : "text-neutral-600"}`}>
           {value === "week" ? "Weekly" : "Monthly"}
         </button>
       ))}
