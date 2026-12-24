@@ -1,5 +1,6 @@
 import contextlib
 import io
+from datetime import timedelta
 from unittest import mock
 
 import config
@@ -99,6 +100,54 @@ class Commands(Case):
         self.ws.fail = True
         self.assertEqual(self.main("tick")[0], 1)
         self.assertIn("tick failed | - | - | ConnectionError: sheet down", self.cfg.log_file.read_text())
+
+
+class SendAll(Case):
+    """`send` repeats tick, sleeping through the pacing on a fake clock."""
+
+    def send_all(self, start=MON, stop_after=None):
+        clock, waits, case = [start], [], self
+
+        class Stop:
+            def is_set(self):
+                return stop_after is not None and len(case.sender.sent) >= stop_after
+
+            def wait(self, seconds):
+                waits.append(seconds)
+                clock[0] += timedelta(seconds=seconds)
+
+        self.no_jitter()
+        with mock.patch("timing.now_ist", lambda: clock[0]):
+            result = run.send_all(self.sheet(), self.sender, Inbox(self.cfg, self.imap), self.cfg,
+                                  Stop(), lambda *_: None)
+        return (*result, waits)
+
+    def contacts(self, count):
+        self.load(*[self.contact(email=f"p{i}@c{i}.com", company=f"C{i}", template="acme")
+                    for i in range(count)])
+
+    def test_sends_all_queued_at_the_bot_pace(self):
+        self.contacts(4)
+        sent, why, waits = self.send_all()
+        self.assertEqual((sent, why, len(self.sender.sent)), (4, "Nothing left to send.", 4))
+        self.assertGreaterEqual(sum(waits), 2 * self.cfg.pace_refill_seconds - 1)
+
+    def test_stops_at_the_daily_limit(self):
+        self.cfg.daily_limit = 3
+        self.contacts(5)
+        sent, why, _ = self.send_all()
+        self.assertEqual((sent, why), (3, "Today's limit or send window is used up."))
+
+    def test_does_nothing_outside_the_window(self):
+        self.contacts(1)
+        sent, why, _ = self.send_all(at("2026-12-12 10:00"))  # a Saturday
+        self.assertEqual((sent, self.sender.sent), (0, []))
+        self.assertIn("opens 2026-12-14 09:30", why)
+
+    def test_stop_ends_it(self):
+        self.contacts(4)
+        sent, why, _ = self.send_all(stop_after=1)
+        self.assertEqual((sent, why), (1, "Stopped."))
 
 
 class Settings(Case):
